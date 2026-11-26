@@ -34,7 +34,7 @@ jobs:
       matrix:
         include: ${{ fromJson(needs.generate-matrix.outputs.builds) }}
     steps:
-      - uses: ecomdev/action-build-magento-data-artifact@v1.4.0
+      - uses: ecomdev/action-build-magento-data-artifact@v2.0.0
         id: build
         with:
           name: '${{ matrix.name }}'
@@ -80,7 +80,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build linux/amd64 and linux/arm64 version of Docker image
-        uses: ecomdev/action-build-magento-image@v1.0.1
+        uses: ecomdev/action-build-magento-image@v2.0.0
         with:
           artifact: ${{ matrix.artifact }}
           containerType: ${{ matrix.containerType }}
